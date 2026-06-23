@@ -59,6 +59,7 @@ export default function Footer() {
                 className="inline-block hover:opacity-90 transition-opacity"
                 title="View SEBI Jago Grahak Jago Investor Awareness PDF"
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/JAGO_GRAHAK_JAGO.gif"
                   alt="Jago Grahak Jago - Investor Awareness"

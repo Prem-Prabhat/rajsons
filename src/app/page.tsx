@@ -44,7 +44,7 @@ export default function Home() {
         
         setPriceTrend(change > 0 ? 'up' : 'down');
         
-        const resetTimeout = setTimeout(() => {
+        setTimeout(() => {
           setPriceTrend('neutral');
         }, 600);
 
@@ -678,8 +678,8 @@ export default function Home() {
             <span className="mx-8 text-brand-teal">★ KYC Alert ★</span>
             <span className="mx-4">KYC is one time exercise while dealing in securities markets - once KYC is done through a SEBI registered intermediary (broker, DP, Mutual Fund etc.), you need not undergo the same process again when you approach another intermediary.</span>
             <span className="mx-8 text-brand-teal">★ IPO Bidding Alert ★</span>
-            <span className="mx-4">No need to issue cheques by investors while subscribing for IPO. Just write the bank account number and sign-in the application form to authorise your bank to make payment in case of allotment. No worries of refund as the money remain in the investor's account.</span>
-            
+            <span className="mx-4">No need to issue cheques by investors while subscribing for IPO. Just write the bank account number and sign-in the application form to authorise your bank to make payment in case of allotment. No worries of refund as the money remain in the investor&apos;s account.</span>
+
             {/* Copy 2 (Seamless loop) */}
             <span className="mx-8 text-brand-teal">★ ATTENTION INVESTORS ★</span>
             <span className="mx-4">Running Account Authorization can be revoked by the client at any time.</span>
@@ -688,7 +688,7 @@ export default function Home() {
             <span className="mx-8 text-brand-teal">★ KYC Alert ★</span>
             <span className="mx-4">KYC is one time exercise while dealing in securities markets - once KYC is done through a SEBI registered intermediary (broker, DP, Mutual Fund etc.), you need not undergo the same process again when you approach another intermediary.</span>
             <span className="mx-8 text-brand-teal">★ IPO Bidding Alert ★</span>
-            <span className="mx-4">No need to issue cheques by investors while subscribing for IPO. Just write the bank account number and sign-in the application form to authorise your bank to make payment in case of allotment. No worries of refund as the money remain in the investor's account.</span>
+            <span className="mx-4">No need to issue cheques by investors while subscribing for IPO. Just write the bank account number and sign-in the application form to authorise your bank to make payment in case of allotment. No worries of refund as the money remain in the investor&apos;s account.</span>
           </div>
         </div>
 
