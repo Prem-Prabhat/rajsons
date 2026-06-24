@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rajsons Securities Limited — Website
+
+Marketing and corporate website for **Rajsons Securities Limited**, a SEBI-registered stock broker and NSE member (established 1995). Built with the Next.js App Router, TypeScript, and Tailwind CSS.
+
+## Tech Stack
+
+- **Framework:** [Next.js 15](https://nextjs.org) (App Router, Turbopack)
+- **Language:** TypeScript + React 19
+- **Styling:** Tailwind CSS v4
+- **Animation:** Framer Motion
+- **Icons:** lucide-react
+- **Contact form:** [Web3Forms](https://web3forms.com) (no backend required)
+- **Call booking:** Zyncro embed
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and run the dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy the example file and fill in the values:
 
-## Learn More
+```bash
+cp .env.example .env.local
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Yes (for contact form) | Free access key from [web3forms.com](https://web3forms.com). Submissions are emailed to the address you register there. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To get the key: go to [web3forms.com](https://web3forms.com), enter the email where inquiries should arrive (e.g. `info@rajsons.online`), and they email you the access key instantly — no signup needed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> **Note:** `.env.local` is gitignored. When deploying to Vercel, add the same variable under **Project Settings → Environment Variables**, otherwise the contact form will not work in production.
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/
+│   ├── page.tsx            # Home page
+│   ├── layout.tsx          # Root layout (Navbar, Footer, metadata)
+│   ├── globals.css         # Tailwind theme + brand tokens + animations
+│   ├── about-us/
+│   ├── services/
+│   ├── partner-us/
+│   ├── downloads/
+│   └── contact-us/         # Contact form (Web3Forms) + grievance matrix
+└── components/
+    ├── navbar.tsx
+    ├── footer.tsx
+    ├── live-dashboard.tsx  # Illustrative live-market demo widget
+    └── zyncro-booking.tsx  # Floating call-booking widget
+public/
+└── files/                  # Regulatory PDFs / account-opening forms
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server (Turbopack) |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Run the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Deployment
+
+The site is deployed on [Vercel](https://vercel.com). Push to the default branch to trigger a deployment. Remember to configure the environment variable(s) listed above in the Vercel dashboard.

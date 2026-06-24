@@ -94,9 +94,7 @@ export default function Navbar() {
               Talk To Advisor
             </a>
             <Link
-              href="https://kyc.rajsons.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact-us"
               className="flex items-center gap-1.5 bg-brand-teal hover:bg-brand-teal-light text-white text-xs md:text-sm font-bold px-4 py-2 md:px-5 md:py-2.5 rounded-full shadow-md hover:shadow-brand-teal/20 transition-all duration-200 hover:-translate-y-0.5"
             >
               <TrendingUp className="w-4 h-4" />
@@ -158,9 +156,7 @@ export default function Navbar() {
                 Talk To Advisor
               </a>
               <Link
-                href="https://kyc.rajsons.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/contact-us"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-center gap-2 bg-brand-teal hover:bg-brand-teal-light text-white text-sm font-bold py-3 rounded-full shadow-lg"
               >

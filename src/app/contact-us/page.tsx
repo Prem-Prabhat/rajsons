@@ -14,6 +14,8 @@ export default function ContactUs() {
     message: "",
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [isMatrixOpen, setIsMatrixOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'message' | 'schedule'>('message');
 
@@ -95,10 +97,44 @@ export default function ContactUs() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate API posting
-    setFormSubmitted(true);
+    setSubmitError("");
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setSubmitError("Form is not configured yet. Please email us directly at info@rajsons.online.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New website inquiry: ${formData.subject}`,
+          from_name: "Rajsons Securities Website",
+          name: formData.name,
+          mobile: formData.mobile,
+          email: formData.email,
+          inquiry_subject: formData.subject,
+          message: formData.message,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setFormSubmitted(true);
+        setFormData({ name: "", mobile: "", email: "", subject: "", message: "" });
+      } else {
+        setSubmitError(data.message || "Something went wrong. Please try again or email us directly.");
+      }
+    } catch {
+      setSubmitError("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -311,12 +347,19 @@ export default function ContactUs() {
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+                      {submitError}
+                    </p>
+                  )}
+
                   {/* CTA Button */}
                   <button
                     type="submit"
-                    className="w-full bg-brand-teal hover:bg-brand-teal-light text-white font-extrabold py-3.5 rounded-xl shadow-lg transition-all duration-200"
+                    disabled={isSubmitting}
+                    className="w-full bg-brand-teal hover:bg-brand-teal-light text-white font-extrabold py-3.5 rounded-xl shadow-lg transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Submit Inquiry
+                    {isSubmitting ? "Submitting..." : "Submit Inquiry"}
                   </button>
                 </form>
               )
